@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlowBoard - Project Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Authentication screens: shown before the project dashboard -->
+  <section class="auth-screen" id="authScreen">
+    <div class="auth-brand"><span class="brand-mark">F</span><span>FlowBoard</span></div>
+    <div class="auth-layout">
+      <div class="auth-intro">
+        <span class="auth-kicker">PLAN · TRACK · DELIVER</span>
+        <h1>Bring your team's work together.</h1>
+        <p>Plan sprints, organize tasks, and keep every project moving forward — all in one place.</p>
+        <div class="auth-feature-list">
+          <div><span>✓</span> Keep your work organized</div>
+          <div><span>✓</span> Track sprint progress</div>
+          <div><span>✓</span> Collaborate with your team</div>
+        </div>
+        <div class="auth-decoration">
+          <div class="decor-card decor-card-one"><span class="decor-dot"></span><b>Sprint 02</b><small>7 of 10 tasks completed</small><div class="decor-progress"><i></i></div></div>
+          <div class="decor-card decor-card-two"><span class="decor-check">✓</span><b>Task completed</b><small>Homepage hero section</small></div>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist" aria-label="Account options">
+          <button class="auth-tab active" id="loginTab" type="button">Log in</button>
+          <button class="auth-tab" id="signupTab" type="button">Sign up</button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <p class="eyebrow">WELCOME BACK</p>
+          <h2>Log in to FlowBoard</h2>
+          <p class="auth-subtitle">Enter your details to access your workspace.</p>
+          <label for="loginEmail">Email address</label>
+          <input id="loginEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required minlength="6">
+          <p class="auth-error" id="loginError" aria-live="polite"></p>
+          <button class="button button-primary auth-submit" type="submit">Log in <span>→</span></button>
+          <p class="auth-switch">Don't have an account? <button type="button" data-auth-switch="signup">Sign up</button></p>
+          <p class="auth-demo-note">Demo version: create an account using Sign up first. Your demo account is saved in this browser only.</p>
+        </form>
+
+        <form id="signupForm" class="auth-form" hidden>
+          <p class="eyebrow">GET STARTED</p>
+          <h2>Create your account</h2>
+          <p class="auth-subtitle">Sign up to start managing your projects.</p>
+          <label for="signupName">Full name</label>
+          <input id="signupName" name="name" type="text" placeholder="Your name" autocomplete="name" required maxlength="60">
+          <label for="signupEmail">Email address</label>
+          <input id="signupEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          <label for="signupPassword">Password</label>
+          <input id="signupPassword" name="password" type="password" placeholder="At least 6 characters" autocomplete="new-password" required minlength="6">
+          <label for="signupConfirm">Confirm password</label>
+          <input id="signupConfirm" name="confirmPassword" type="password" placeholder="Re-enter your password" autocomplete="new-password" required minlength="6">
+          <p class="auth-error" id="signupError" aria-live="polite"></p>
+          <button class="button button-primary auth-submit" type="submit">Create account <span>→</span></button>
+          <p class="auth-switch">Already have an account? <button type="button" data-auth-switch="login">Log in</button></p>
+          <p class="auth-demo-note">Demo only: do not use a real or reused password. Accounts are stored locally in this browser.</p>
+        </form>
+      </div>
+    </div>
+    <p class="auth-copyright">© 2026 FlowBoard · Project management made simple</p>
+  </section>
+
+  <div class="app-shell" id="appShell" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="#overview"><span class="brand-mark">F</span><span>FlowBoard</span></a>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview"><span>▦</span> Overview</a>
+        <a class="nav-link" href="#backlog"><span>☷</span> Backlog</a>
+        <a class="nav-link" href="#board"><span>▤</span> Agile board</a>
+        <a class="nav-link" href="#sprints"><span>◷</span> Sprints</a>
+        <a class="nav-link" href="#reports"><span>▥</span> Reports</a>
+        <a class="nav-link" href="#testing"><span>✓</span> Testing & feedback</a>
+      </nav>
+      <div class="sidebar-project">
+        <p class="nav-label">CURRENT PROJECT</p>
+        <div class="project-switch"><span class="project-icon">WB</span><span><b>Website Build</b><small>WB · Software project</small></span><span class="chevron">⌄</span></div>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="help-card"><b>Need a hand?</b><p>Check your project guide and learn the workflow.</p><a href="#guide">View project guide →</a></div>
+        <div class="profile"><div class="avatar avatar-purple">AS</div><span><b>Alex Smith</b><small>Project member</small></span><span class="chevron">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs">Projects <span>/</span> Website Build <span>/</span> <b>Overview</b></div>
+        <div class="top-actions"><button class="icon-button" aria-label="Notifications">♧</button><button class="button button-light logout-button" id="logoutButton" type="button">Log out</button><div class="avatar avatar-blue" id="headerAvatar">AS</div></div>
+      </header>
+
+      <section class="page-heading" id="overview">
+        <div><p class="eyebrow">PROJECT WORKSPACE</p><h1>Website Build</h1><p class="muted">Plan work, track progress, and help your team deliver great results.</p></div>
+        <a class="button button-primary" href="#backlog">＋ Create issue</a>
+      </section>
+
+      <section class="stats-grid" aria-label="Project summary">
+        <article class="stat-card"><div class="stat-top"><span>Total issues</span><span class="stat-icon blue-bg">▤</span></div><strong>24</strong><small class="positive">↑ 4 added this week</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Completed</span><span class="stat-icon green-bg">✓</span></div><strong>14</strong><small>58% of all issues</small></article>
+        <article class="stat-card"><div class="stat-top"><span>In progress</span><span class="stat-icon orange-bg">◷</span></div><strong>6</strong><small>Across 3 team members</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Open tasks</span><span class="stat-icon purple-bg">☰</span></div><strong>4</strong><small>Ready to be picked up</small></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel sprint-panel" id="sprints">
+          <div class="panel-heading"><div><p class="eyebrow">CURRENT SPRINT</p><h2>Sprint 02 · Build core pages</h2></div><span class="status-pill status-active">Active</span></div>
+          <div class="sprint-meta"><span>◷ Nov 24 – Dec 08, 2026</span><span>10 issues</span><span>·</span><span>2 weeks</span></div>
+          <div class="progress-heading"><b>Sprint progress</b><b>70%</b></div>
+          <div class="progress-track"><span style="width:70%"></span></div>
+          <div class="sprint-footer"><span><b>7</b> completed</span><span><b>2</b> in progress</span><span><b>1</b> to do</span></div>
+          <div class="panel-divider"></div>
+          <div class="panel-heading compact"><h3>Sprint goals</h3><a href="#backlog">Edit goals</a></div>
+          <ul class="goal-list"><li><span class="check checked">✓</span> Finish homepage layout</li><li><span class="check checked">✓</span> Create responsive navigation</li><li><span class="check"></span> Complete contact form testing</li></ul>
+        </article>
+
+        <article class="panel activity-panel">
+          <div class="panel-heading"><h2>Recent activity</h2><a href="#board">View board</a></div>
+          <div class="activity-item"><div class="avatar avatar-blue">AS</div><div><p><b>Alex Smith</b> moved <b>WB-18</b> to Done</p><small>Homepage hero section · 15 min ago</small></div></div>
+          <div class="activity-item"><div class="avatar avatar-pink">JD</div><div><p><b>Jamie Doe</b> added a comment</p><small>On WB-21 · 1 hour ago</small></div></div>
+          <div class="activity-item"><div class="avatar avatar-green">MK</div><div><p><b>Morgan Kim</b> created an issue</p><small>WB-24 · 3 hours ago</small></div></div>
+          <div class="activity-item"><div class="avatar avatar-orange">RT</div><div><p><b>Riley Taylor</b> started Sprint 02</p><small>Yesterday</small></div></div>
+        </article>
+      </section>
+
+      <section class="panel board-panel" id="board">
+        <div class="panel-heading board-heading"><div><p class="eyebrow">TASK MANAGEMENT</p><h2>Agile board</h2><p class="muted">See what your team is working on at a glance.</p></div><div class="board-controls"><button class="button button-light">⌕ Filter</button><button class="button button-primary">＋ Add issue</button></div></div>
+        <div class="board-columns">
+          <div class="board-column"><div class="column-title"><span class="column-dot todo-dot"></span><b>To do</b><span class="count">2</span><span class="column-menu">•••</span></div>
+            <article class="task-card"><div class="task-id">WB-22 <span class="priority priority-medium">● Medium</span></div><h3>Build contact page</h3><p>Create the contact page with a form and location details.</p><div class="task-footer"><span class="tag tag-design">Design</span><div class="avatar avatar-pink small-avatar">JD</div></div></article>
+            <article class="task-card"><div class="task-id">WB-24 <span class="priority priority-low">● Low</span></div><h3>Write footer content</h3><p>Add links, copyright text, and social media details.</p><div class="task-footer"><span class="tag tag-content">Content</span><div class="avatar avatar-orange small-avatar">RT</div></div></article>
+          </div>
+          <div class="board-column"><div class="column-title"><span class="column-dot progress-dot"></span><b>In progress</b><span class="count">2</span><span class="column-menu">•••</span></div>
+            <article class="task-card"><div class="task-id">WB-20 <span class="priority priority-high">● High</span></div><h3>Connect login form</h3><p>Validate user input and show helpful error messages.</p><div class="task-footer"><span class="tag tag-development">Development</span><div class="avatar avatar-green small-avatar">MK</div></div></article>
+            <article class="task-card"><div class="task-id">WB-21 <span class="priority priority-medium">● Medium</span></div><h3>Mobile navigation</h3><p>Check menu layout on small screen sizes.</p><div class="task-footer"><span class="tag tag-design">Design</span><div class="avatar avatar-blue small-avatar">AS</div></div></article>
+          </div>
+          <div class="board-column"><div class="column-title"><span class="column-dot done-dot"></span><b>Done</b><span class="count">2</span><span class="column-menu">•••</span></div>
+            <article class="task-card"><div class="task-id">WB-18 <span class="priority priority-medium">● Medium</span></div><h3>Homepage hero section</h3><p>Build the main banner and call-to-action area.</p><div class="task-footer"><span class="tag tag-development">Development</span><div class="avatar avatar-blue small-avatar">AS</div></div></article>
+            <article class="task-card"><div class="task-id">WB-17 <span class="priority priority-low">● Low</span></div><h3>Choose brand colors</h3><p>Finalize the blue and white visual theme.</p><div class="task-footer"><span class="tag tag-design">Design</span><div class="avatar avatar-pink small-avatar">JD</div></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="lower-grid">
+        <article class="panel" id="backlog">
+          <div class="panel-heading"><div><p class="eyebrow">PLAN YOUR WORK</p><h2>Backlog & user stories</h2></div><button class="button button-light">＋ Add story</button></div>
+          <p class="muted small-copy">A backlog is a prioritized list of work your team may complete in future sprints.</p>
+          <div class="backlog-row"><span class="issue-type story">US</span><div class="backlog-text"><b>As a visitor, I want to browse services</b><small>WB-25 · 5 story points</small></div><span class="priority priority-high">High</span></div>
+          <div class="backlog-row"><span class="issue-type task">TK</span><div class="backlog-text"><b>Improve page loading speed</b><small>WB-26 · 3 story points</small></div><span class="priority priority-medium">Medium</span></div>
+          <div class="backlog-row"><span class="issue-type bug">BG</span><div class="backlog-text"><b>Fix image alignment on mobile</b><small>WB-27 · 2 story points</small></div><span class="priority priority-medium">Medium</span></div>
+          <div class="backlog-row"><span class="issue-type story">US</span><div class="backlog-text"><b>As a user, I want to reset my password</b><small>WB-28 · 3 story points</small></div><span class="priority priority-low">Low</span></div>
+        </article>
+
+        <article class="panel report-panel" id="reports">
+          <div class="panel-heading"><div><p class="eyebrow">PROJECT INSIGHTS</p><h2>Reports & analytics</h2></div><a href="#reports">View details</a></div>
+          <div class="report-summary"><div><small>Issues completed</small><strong>14 <em>+18%</em></strong></div><div><small>Team velocity</small><strong>28 <small>pts</small></strong></div></div>
+          <div class="chart-title"><b>Work completed</b><small>Last 6 weeks</small></div>
+          <div class="bar-chart" aria-label="Illustrative work completed chart"><div class="bar-wrap"><span style="height:35%"></span><small>W1</small></div><div class="bar-wrap"><span style="height:48%"></span><small>W2</small></div><div class="bar-wrap"><span style="height:42%"></span><small>W3</small></div><div class="bar-wrap"><span style="height:68%"></span><small>W4</small></div><div class="bar-wrap"><span style="height:58%"></span><small>W5</small></div><div class="bar-wrap"><span style="height:90%"></span><small>W6</small></div></div>
+          <p class="chart-note">Sample project data for demonstration purposes.</p>
+        </article>
+      </section>
+
+      <section class="panel testing-panel" id="testing">
+        <div class="panel-heading"><div><p class="eyebrow">QUALITY & IMPROVEMENT</p><h2>Testing & feedback</h2><p class="muted">Record test results and collect feedback from the team.</p></div><button class="button button-primary">＋ Add test</button></div>
+        <div class="testing-grid">
+          <div class="test-box"><span class="test-icon green-bg">✓</span><div><b>Login form validation</b><small>Tested by Morgan · Passed</small></div><span class="result result-pass">Passed</span></div>
+          <div class="test-box"><span class="test-icon orange-bg">!</span><div><b>Contact form on mobile</b><small>Tested by Jamie · Needs review</small></div><span class="result result-review">Review</span></div>
+        </div>
+        <div class="feedback-box"><b>Team feedback</b><p>“The new board makes it easier to understand which tasks need attention.”</p><small>— Jamie Doe · Sprint retrospective</small></div>
+      </section>
+      <footer id="guide">FlowBoard demo · A simple project tracking app for learning Agile and Scrum.</footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
